@@ -1,0 +1,19 @@
+/home/hussain/DL4TSG/project/hw2/evaluate_belief.py:91: RuntimeWarning: Mean of empty slice
+  s = g[g[:, 0] == p]; f = lambda j: ' '.join(f'{v:5.2f}' for v in np.nanmean(s[:, c(j):c(j) + KH], 0))
+t16c_s1 rows 28800 valid 16209 | probe n 2222 test of 11109
+  p=0.0 n=5381
+    TV       nan  0.51  0.54  0.58  0.60  0.60  0.61  0.62
+    phantom  0.04  0.13  0.32  0.58  0.86  1.17  1.50  1.79
+    success   nan  0.44  0.44  0.41  0.41  0.42  0.42  0.41
+    oracle    nan  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+  p=0.25 n=5396
+    TV       nan  0.57  0.59  0.63  0.64  0.64  0.66  0.67
+    phantom  0.02  0.09  0.23  0.39  0.56  0.74  0.93  1.13
+    success   nan  0.36  0.34  0.32  0.32  0.33  0.33  0.32
+    oracle    nan  0.96  0.97  0.98  0.98  0.98  0.98  0.98
+  p=0.5 n=5432
+    TV       nan  0.56  0.62  0.65  0.66  0.67  0.68  0.69
+    phantom  0.02  0.09  0.22  0.38  0.55  0.73  0.91  1.10
+    success   nan  0.28  0.24  0.21  0.20  0.21  0.21  0.21
+    oracle    nan  0.88  0.90  0.91  0.91  0.91  0.91  0.91
+  probe TEST R2 x, y, vx, vy, hidden: [0.225, 0.51, 0.553, 0.396, 0.831] | lambda [0.1, 1.0, 0.001, 1.0, 10.0]

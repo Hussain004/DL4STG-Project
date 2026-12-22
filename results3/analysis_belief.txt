@@ -1,0 +1,102 @@
+Belief metrics on the 8 forecast frames made at t* = t1-1 (ball hidden). Seeds per model: {'GRU': 3, 'TF-full': 3, 'SSM': 3, 'TF-16': 3, 'TF-8': 3, 'Slot': 3, 'Slot, cue cell unmasked': 1}
+TV = belief error (0 = the forecast puts the ball exactly where the posterior does, 1 = no overlap). phantom = forecast ball mass where the posterior is zero, in balls.
+found = forecast ball within 3 px of the true ball (pilot rule). The oracle row is the same rule on mu*: below 1 whenever the branch is unknown, since a two-branch mean has its centroid between the branches.
+
+--- belief error TV, h=8
+                                     no cue, p=0          no cue, p=.5     cue lag<=16, p=.5     cue lag>=24, p=.5
+GRU                                 0.12 +- 0.02          0.18 +- 0.02          0.12 +- 0.02          0.13 +- 0.02
+TF-full                             0.18 +- 0.02          0.24 +- 0.02          0.22 +- 0.06          0.24 +- 0.07
+SSM                                 0.10 +- 0.02          0.17 +- 0.04          0.14 +- 0.06          0.15 +- 0.07
+TF-16                               0.55 +- 0.01          0.55 +- 0.01          0.58 +- 0.01          0.81 +- 0.00
+TF-8                                0.81 +- 0.01          0.75 +- 0.01          0.84 +- 0.02          0.90 +- 0.00
+Slot                                0.17 +- 0.06          0.13 +- 0.05          0.52 +- 0.01          0.52 +- 0.01
+Slot, cue cell unmasked                     0.16                  0.08                  0.52                  0.52
+
+--- phantom mass (balls), h=8
+                                     no cue, p=0          no cue, p=.5     cue lag<=16, p=.5     cue lag>=24, p=.5
+GRU                                 0.03 +- 0.02          0.03 +- 0.02          0.03 +- 0.02          0.03 +- 0.02
+TF-full                             0.07 +- 0.03          0.03 +- 0.00          0.10 +- 0.07          0.13 +- 0.07
+SSM                                 0.05 +- 0.02          0.01 +- 0.00          0.07 +- 0.06          0.07 +- 0.06
+TF-16                               1.48 +- 0.00          0.81 +- 0.02          1.00 +- 0.02          1.29 +- 0.03
+TF-8                                2.86 +- 0.19          1.41 +- 0.06          1.68 +- 0.07          1.75 +- 0.06
+Slot                                0.13 +- 0.07          0.01 +- 0.00          0.51 +- 0.02          0.48 +- 0.02
+Slot, cue cell unmasked                     0.14                  0.01                  0.49                  0.46
+
+--- found the ball, h=8
+                                     no cue, p=0          no cue, p=.5     cue lag<=16, p=.5     cue lag>=24, p=.5
+oracle (mu*)                                1.00                  0.00                  1.00                  1.00
+GRU                                 1.00 +- 0.00          0.00 +- 0.00          1.00 +- 0.00          1.00 +- 0.00
+TF-full                             0.99 +- 0.00          0.02 +- 0.02          0.80 +- 0.18          0.70 +- 0.21
+SSM                                 1.00 +- 0.00          0.03 +- 0.04          0.89 +- 0.16          0.86 +- 0.19
+TF-16                               0.51 +- 0.01          0.00 +- 0.00          0.44 +- 0.04          0.00 +- 0.00
+TF-8                                0.17 +- 0.01          0.00 +- 0.00          0.07 +- 0.03          0.00 +- 0.00
+Slot                                0.97 +- 0.04          0.00 +- 0.00          0.00 +- 0.00          0.00 +- 0.00
+Slot, cue cell unmasked                     1.00                  0.00                  0.01                  0.00
+
+--- found the ball at p=0 (A=0: every miss is failure), all cue conditions pooled, by hidden time T. h=4 / h=8
+                                       T 1-7            T 8-15           T 16-23           T 24-31           T 32-63
+n events (seed 0)                       1021              1619              1629               829               283
+GRU                            1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         0.98/0.99    
+TF-full                        0.97/0.99         0.98/1.00         0.96/0.99         0.91/0.99         0.80/0.99    
+SSM                            1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00    
+TF-16                          0.99/0.98         0.77/0.79         0.00/0.00         0.00/0.00         0.00/0.00    
+TF-8                           0.81/0.76         0.00/0.00         0.00/0.00         0.00/0.00         0.00/0.00    
+Slot                           0.93/0.99         0.85/0.98         0.81/0.95         0.83/0.95         0.82/0.93    
+Slot, cue cell unmasked        1.00/1.00         1.00/1.00         0.99/0.99         0.97/0.98         0.94/0.96    
+
+--- linear probe from the memory state at t*: TEST RMSE by hidden time T (one fit over all T and all p, ridge strength chosen on validation)
+targets: x, y (px), vx, vy (px/frame) of the ball at the last frame before it went behind the wall, and the frames hidden so far. "mean only" = predict the train mean (no memory at all).
+  entry x (px)
+                                T 1-7     T 8-15    T 16-23    T 24-31    T 32-63      all T
+mean only                        3.97       7.87      11.72      13.13      14.83       9.85
+GRU                              3.64       2.73       2.93       3.53       4.31       3.22
+TF-full                          2.42       1.89       2.11       2.55       3.19       2.26
+SSM                              4.50       2.99       3.97       4.62       5.56       4.04
+TF-16                            1.22       2.13      11.65      13.00      14.20       8.57
+TF-8                             2.16       7.56      11.68      12.79      14.21       9.52
+Slot                             0.70       0.43       0.47       0.42       0.44       0.52
+Slot, cue cell unmasked          0.44       0.41       0.46       0.39       0.40       0.43
+
+  entry y (px)
+                                T 1-7     T 8-15    T 16-23    T 24-31    T 32-63      all T
+mean only                       14.43      14.20      14.71      14.38      14.21      14.42
+GRU                              1.65       1.18       1.28       1.37       1.59       1.37
+TF-full                          0.70       0.56       0.55       0.70       0.69       0.62
+SSM                              1.35       1.12       1.28       1.46       2.01       1.33
+TF-16                            2.70       4.17      14.09      13.84      14.78      10.04
+TF-8                             6.02      14.29      14.85      14.46      14.22      13.14
+Slot                             0.51       0.23       0.26       0.29       0.42       0.34
+Slot, cue cell unmasked          0.31       0.22       0.25       0.27       0.32       0.26
+
+  entry vx (px/frame)
+                                T 1-7     T 8-15    T 16-23    T 24-31    T 32-63      all T
+mean only                        1.18       1.19       1.16       0.92       0.79       1.12
+GRU                              0.27       0.21       0.18       0.20       0.25       0.22
+TF-full                          0.23       0.17       0.16       0.17       0.21       0.18
+SSM                              0.38       0.35       0.33       0.31       0.41       0.35
+TF-16                            0.16       0.25       1.15       0.94       0.79       0.75
+TF-8                             0.41       1.19       1.16       0.92       0.79       1.00
+Slot                             0.05       0.02       0.02       0.02       0.03       0.03
+Slot, cue cell unmasked          0.03       0.01       0.01       0.02       0.02       0.02
+
+  entry vy (px/frame)
+                                T 1-7     T 8-15    T 16-23    T 24-31    T 32-63      all T
+mean only                        0.47       0.45       0.46       0.46       0.45       0.46
+GRU                              0.17       0.14       0.15       0.15       0.17       0.15
+TF-full                          0.13       0.11       0.11       0.13       0.14       0.12
+SSM                              0.16       0.14       0.14       0.15       0.18       0.15
+TF-16                            0.19       0.26       0.47       0.45       0.47       0.36
+TF-8                             0.42       0.46       0.46       0.46       0.46       0.45
+Slot                             0.10       0.07       0.09       0.08       0.13       0.09
+Slot, cue cell unmasked          0.08       0.07       0.08       0.08       0.12       0.08
+
+  frames hidden
+                                T 1-7     T 8-15    T 16-23    T 24-31    T 32-63      all T
+mean only                       11.01       4.26       4.65      11.87      19.75       8.92
+GRU                              0.74       0.65       0.66       0.82       1.32       0.75
+TF-full                          0.73       0.66       0.65       0.76       1.03       0.71
+SSM                              0.65       0.50       0.52       0.66       1.36       0.64
+TF-16                            0.57       0.89       3.98       4.64      10.07       3.52
+TF-8                             0.92       3.43       4.04       6.00      10.60       4.43
+Slot                             0.44       0.37       0.41       0.44       0.61       0.42
+Slot, cue cell unmasked          0.42       0.36       0.40       0.42       0.47       0.40

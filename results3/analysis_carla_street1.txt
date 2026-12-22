@@ -1,0 +1,55 @@
+Closed loop in CARLA. 600 episodes (200/200/200 at p = 0/.25/.5), ego cruise 5.0 m/s, TAU 0.25.
+collisions: % of episodes where the pedestrian goes on. impact: mean ego speed at impact (m/s). yield: % of turn-back episodes where the planner raised a brake command at all.
+stops: % of turn-back episodes where the car stopped (< 0.5 m/s) before the line. delay: mean extra time (s) to reach the line in turn-back episodes.
+extra: % of go-on episodes where the model collides and the oracle does not (memory failure). mean +- sd over seeds when a group has several.
+
+== p = 0.0   (go-on 200, turn-back 0)
+  planner         collisions %  impact m/s        yield %        stops %      delay s      extra %  min gap m
+  No braking      100.0 ±  0.0 4.99 ± 0.00     nan ±  0.0     nan ±  0.0   nan ± 0.00   nan ±  0.0 -0.25 ± 0.00
+  Looks only       47.5 ±  0.0 2.13 ± 0.00     nan ±  0.0     nan ±  0.0   nan ± 0.00   nan ±  0.0 0.31 ± 0.00
+  Oracle            0.0 ±  0.0  nan ± 0.00     nan ±  0.0     nan ±  0.0   nan ± 0.00   nan ±  0.0 4.02 ± 0.00
+  Clairvoyant       0.0 ±  0.0  nan ± 0.00     nan ±  0.0     nan ±  0.0   nan ± 0.00   nan ±  0.0 4.02 ± 0.00
+  GRU               0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 4.38 ± 0.21
+  GRU+SS            0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 4.33 ± 0.19
+  Slot              0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 4.18 ± 0.02
+  SSM               0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 4.29 ± 0.18
+  TF-16             0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 7.63 ± 0.05
+  TF-8              0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 11.12 ± 0.14
+  TF-full           0.0 ±  0.0   nan ± nan     nan ±  0.0     nan ±  0.0   nan ± 0.00   0.0 ±  0.0 4.21 ± 0.02
+
+== p = 0.25   (go-on 150, turn-back 50)
+  planner         collisions %  impact m/s        yield %        stops %      delay s      extra %  min gap m
+  No braking      100.0 ±  0.0 4.99 ± 0.00     0.0 ±  0.0     0.0 ±  0.0  0.00 ± 0.00   nan ±  0.0 1.46 ± 0.00
+  Looks only       44.0 ±  0.0 2.06 ± 0.00     6.0 ±  0.0     0.0 ±  0.0  0.00 ± 0.00   nan ±  0.0 1.90 ± 0.00
+  Oracle            0.0 ±  0.0  nan ± 0.00   100.0 ±  0.0    94.0 ±  0.0  1.64 ± 0.00   nan ±  0.0 3.81 ± 0.00
+  Clairvoyant       0.0 ±  0.0  nan ± 0.00     6.0 ±  0.0     0.0 ±  0.0  0.00 ± 0.00   nan ±  0.0 4.70 ± 0.00
+  GRU               0.0 ±  0.0   nan ± nan   100.0 ±  0.0   100.0 ±  0.0  1.83 ± 0.05   0.0 ±  0.0 4.09 ± 0.19
+  GRU+SS            0.0 ±  0.0   nan ± nan   100.0 ±  0.0   100.0 ±  0.0  1.94 ± 0.02   0.0 ±  0.0 4.09 ± 0.14
+  Slot              0.0 ±  0.0   nan ± nan   100.0 ±  0.0    98.7 ±  2.3  1.76 ± 0.03   0.0 ±  0.0 3.91 ± 0.05
+  SSM               0.0 ±  0.0   nan ± nan   100.0 ±  0.0    97.3 ±  1.2  1.79 ± 0.03   0.0 ±  0.0 4.05 ± 0.07
+  TF-16             0.0 ±  0.0   nan ± nan   100.0 ±  0.0    98.7 ±  1.2  1.94 ± 0.02   0.0 ±  0.0 6.89 ± 0.04
+  TF-8              0.0 ±  0.0   nan ± nan   100.0 ±  0.0   100.0 ±  0.0  2.73 ± 0.11   0.0 ±  0.0 9.43 ± 0.07
+  TF-full           0.0 ±  0.0   nan ± nan   100.0 ±  0.0   100.0 ±  0.0  1.88 ± 0.12   0.0 ±  0.0 3.97 ± 0.06
+
+== p = 0.5   (go-on 100, turn-back 100)
+  planner         collisions %  impact m/s        yield %        stops %      delay s      extra %  min gap m
+  No braking      100.0 ±  0.0 4.99 ± 0.00     0.0 ±  0.0     0.0 ±  0.0  0.00 ± 0.00   nan ±  0.0 3.18 ± 0.00
+  Looks only       46.0 ±  0.0 2.12 ± 0.00    10.0 ±  0.0     0.0 ±  0.0  0.00 ± 0.00   nan ±  0.0 3.47 ± 0.00
+  Oracle            0.0 ±  0.0  nan ± 0.00    98.0 ±  0.0    68.0 ±  0.0  1.36 ± 0.00   nan ±  0.0 3.80 ± 0.00
+  Clairvoyant       0.0 ±  0.0  nan ± 0.00    10.0 ±  0.0     0.0 ±  0.0  0.00 ± 0.00   nan ±  0.0 5.34 ± 0.00
+  GRU               0.0 ±  0.0   nan ± nan   100.0 ±  0.0    93.7 ±  3.5  1.65 ± 0.05   0.0 ±  0.0 4.05 ± 0.12
+  GRU+SS            0.0 ±  0.0   nan ± nan   100.0 ±  0.0    99.3 ±  0.6  1.79 ± 0.03   0.0 ±  0.0 4.05 ± 0.07
+  Slot              0.0 ±  0.0   nan ± nan   100.0 ±  0.0    90.7 ±  3.2  1.60 ± 0.02   0.0 ±  0.0 3.93 ± 0.01
+  SSM               0.0 ±  0.0   nan ± nan   100.0 ±  0.0    90.7 ±  3.8  1.62 ± 0.05   0.0 ±  0.0 3.99 ± 0.07
+  TF-16             0.0 ±  0.0   nan ± nan   100.0 ±  0.0   100.0 ±  0.0  2.01 ± 0.02   0.0 ±  0.0 6.12 ± 0.02
+  TF-8              0.0 ±  0.0   nan ± nan   100.0 ±  0.0   100.0 ±  0.0  3.23 ± 0.08   0.0 ±  0.0 7.82 ± 0.05
+  TF-full           0.0 ±  0.0   nan ± nan   100.0 ±  0.0    88.7 ±  6.1  1.70 ± 0.17   0.0 ±  0.0 3.97 ± 0.13
+
+seed-range checks (3 seeds against 3 seeds, or 3 seeds against the single oracle value):
+  p=0.0, collisions %: GRU overlap, no claim; Slot overlap, no claim; SSM overlap, no claim; TF-16 overlap, no claim; TF-8 overlap, no claim; TF-full overlap, no claim; GRU+SS vs GRU overlap, no claim
+  p=0.25, stops %: GRU above (disjoint); Slot above (disjoint); SSM above (disjoint); TF-16 above (disjoint); TF-8 above (disjoint); TF-full above (disjoint); GRU+SS vs GRU overlap, no claim
+  p=0.5, stops %: GRU above (disjoint); Slot above (disjoint); SSM above (disjoint); TF-16 above (disjoint); TF-8 above (disjoint); TF-full above (disjoint); GRU+SS vs GRU above (disjoint)
+  p=0.5, delay s: GRU above (disjoint); Slot above (disjoint); SSM above (disjoint); TF-16 above (disjoint); TF-8 above (disjoint); TF-full above (disjoint); GRU+SS vs GRU above (disjoint)
+  p=0.5, yield %: GRU above (disjoint); Slot above (disjoint); SSM above (disjoint); TF-16 above (disjoint); TF-8 above (disjoint); TF-full above (disjoint); GRU+SS vs GRU overlap, no claim
+
+consistency: walker readback against the script in runs without a collision (the car pushes the walker after an impact), worst deviation 1.594 px; CARLA collision sensor agrees with the geometric test in 99.9% of runs

@@ -1,0 +1,28 @@
+s0 slotu ell=0: mean q 0.50, q>.5 0.53, q<.2 0.00, q>.8 0.00 (n=255) | ell=2: mean q 0.50, q>.5 0.48, q<.2 0.00, q>.8 0.01 (n=255) | ell=8: mean q 0.50, q>.5 0.52, q<.2 0.00, q>.8 0.00 (n=255) | ell=32: mean q 0.50, q>.5 0.51, q<.2 0.00, q>.8 0.00 (n=125)
+s0 slotu ell= 2 all             dim 3200 n=1439  val 0.99  train 1.00  TEST 0.99  (lam 0.0001)
+s0 slotu ell= 2 predicted slots dim  512 n=1439  val 0.99  train 1.00  TEST 0.99  (lam 0.0001)
+s0 slotu ell= 2 GRU hidden      dim 2176 n=1439  val 0.99  train 1.00  TEST 0.99  (lam 0.01)
+s0 slotu ell= 2 attended slots  dim  512 n=1439  val 0.98  train 0.99  TEST 0.98  (lam 0.0001)
+s0 slotu ell= 8 all             dim 3200 n=1439  val 0.73  train 0.91  TEST 0.73  (lam 0.0001)
+s0 slotu ell= 8 predicted slots dim  512 n=1439  val 0.73  train 0.81  TEST 0.72  (lam 0.0001)
+s0 slotu ell= 8 GRU hidden      dim 2176 n=1439  val 0.72  train 0.92  TEST 0.74  (lam 0.0001)
+s0 slotu ell= 8 attended slots  dim  512 n=1439  val 0.68  train 0.76  TEST 0.72  (lam 0.001)
+s0 slotu ell=16 all             dim 3200 n=1399  val 0.58  train 0.68  TEST 0.51  (lam 0.1)
+s0 slotu ell=16 predicted slots dim  512 n=1399  val 0.60  train 0.60  TEST 0.52  (lam 0.1)
+s0 slotu ell=16 GRU hidden      dim 2176 n=1399  val 0.60  train 0.66  TEST 0.51  (lam 0.1)
+s0 slotu ell=16 attended slots  dim  512 n=1399  val 0.59  train 0.64  TEST 0.50  (lam 0.0001)
+s0 slotu ell=32 all             dim 3200 n=750  val 0.53  train 0.85  TEST 0.47  (lam 0.001)
+s0 slotu ell=32 predicted slots dim  512 n=750  val 0.52  train 0.68  TEST 0.41  (lam 0.01)
+s0 slotu ell=32 GRU hidden      dim 2176 n=750  val 0.53  train 0.71  TEST 0.44  (lam 0.1)
+s0 slotu ell=32 attended slots  dim  512 n=750  val 0.55  train 0.59  TEST 0.43  (lam 0.1)
+s0 slotu n=76 | forecast moves when the cue is flipped (1 = whole ball switches side; only the last 8 frames can show it), j frames after the cue [0, 2, 8, 16, 24, 28, 31]: [0.03 0.01 0.01 0.01 0.01 0.01 0.02]
+  relative state change [0.02 0.01 0.   0.   0.   0.   0.  ]
+  per-part state change (rows predicted / hidden / attended, cols slots 0..3) at j=0: [[0.02 0.02 0.02 0.02]
+ [0.01 0.01 0.01 0.01]
+ [0.01 0.02 0.02 0.02]], j=2: [[0.01 0.01 0.01 0.01]
+ [0.01 0.01 0.01 0.01]
+ [0.01 0.01 0.01 0.  ]], j=8: [[0. 0. 0. 0.]
+ [0. 0. 0. 0.]
+ [0. 0. 0. 0.]]
+  cue-cell tokens won per slot at the cue frame [0.2  0.22 0.23 0.35] vs one frame before [0.22 0.24 0.25 0.28] | recurrence check max abs diff 0.0e+00
+DONE

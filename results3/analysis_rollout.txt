@@ -1,0 +1,117 @@
+H3: phantoms and failure when the GRU runs on its own forecasts (open loop) against the one-shot forecast (direct).  Seeds: {'gruc': 3, 'gruss': 3, 'gruss5': 5, 'grund': 3}
+events per p: {0.0: 5381, 0.25: 5396, 0.5: 5432} 
+
+== p = 0.0
+  phantom balls, open loop
+    GRU (usual training)       h=1   0.013   h=4   0.180   h=8   2.196 +-  2.882   seeds at h=8 [0.3, 5.512, 0.775]
+    GRU + sched. sampling .25  h=1   0.012   h=4   0.020   h=8   0.032 +-  0.013   seeds at h=8 [0.03, 0.02, 0.046]
+    GRU + sched. sampling .50  h=1   0.015   h=4   0.052   h=8   0.131 +-  0.168   seeds at h=8 [0.023, 0.02, 0.163, 0.037, 0.413]
+    GRU, no deepest skip       h=1   0.014   h=4   0.380   h=8   2.341 +-  1.722   seeds at h=8 [0.844, 1.956, 4.224]
+    -> at h=8, gruss against gruc: disjoint: LOWER   (ratio of means = 0.01)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 0.06)
+    -> at h=8, grund against gruc: ranges overlap: no claim   (ratio of means = 1.07)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 4.09)
+  phantom balls, direct
+    GRU (usual training)       h=1   0.013   h=4   0.012   h=8   0.034 +-  0.024   seeds at h=8 [0.05, 0.007, 0.045]
+    GRU + sched. sampling .25  h=1   0.012   h=4   0.018   h=8   0.038 +-  0.040   seeds at h=8 [0.027, 0.005, 0.082]
+    GRU + sched. sampling .50  h=1   0.015   h=4   0.073   h=8   0.194 +-  0.257   seeds at h=8 [0.063, 0.006, 0.218, 0.052, 0.63]
+    GRU, no deepest skip       h=1   0.014   h=4   0.259   h=8   0.854 +-  0.670   seeds at h=8 [0.369, 0.575, 1.618]
+    -> at h=8, gruss against gruc: ranges overlap: no claim   (ratio of means = 1.10)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 5.66)
+    -> at h=8, grund against gruc: disjoint: HIGHER   (ratio of means = 24.92)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 5.15)
+  F in pixels, open loop
+    GRU (usual training)       h=1   0.540   h=4  17.340   h=8 204.690 +- 274.659   seeds at h=8 [38.563, 521.717, 53.79]
+    GRU + sched. sampling .25  h=1   0.522   h=4   2.506   h=8   6.555 +-  0.777   seeds at h=8 [5.959, 6.273, 7.434]
+    GRU + sched. sampling .50  h=1   0.581   h=4   4.138   h=8  12.170 +-  8.545   seeds at h=8 [5.481, 5.698, 20.603, 6.685, 22.381]
+    GRU, no deepest skip       h=1   0.617   h=4  21.097   h=8 202.162 +- 144.112   seeds at h=8 [125.393, 112.686, 368.406]
+    -> at h=8, gruss against gruc: disjoint: LOWER   (ratio of means = 0.03)
+    -> at h=8, gruss5 against gruc: disjoint: LOWER   (ratio of means = 0.06)
+    -> at h=8, grund against gruc: ranges overlap: no claim   (ratio of means = 0.99)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 1.86)
+  F in pixels, direct
+    GRU (usual training)       h=1   0.540   h=4   1.298   h=8   2.773 +-  0.484   seeds at h=8 [3.098, 2.217, 3.004]
+    GRU + sched. sampling .25  h=1   0.522   h=4   1.311   h=8   2.999 +-  1.018   seeds at h=8 [2.615, 2.229, 4.153]
+    GRU + sched. sampling .50  h=1   0.581   h=4   3.386   h=8   8.811 +-  9.224   seeds at h=8 [3.235, 2.666, 11.197, 2.94, 24.019]
+    GRU, no deepest skip       h=1   0.617   h=4   8.786   h=8  24.444 +- 12.621   seeds at h=8 [13.346, 21.813, 38.173]
+    -> at h=8, gruss against gruc: ranges overlap: no claim   (ratio of means = 1.08)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 3.18)
+    -> at h=8, grund against gruc: disjoint: HIGHER   (ratio of means = 8.81)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 2.94)
+
+== p = 0.25
+  phantom balls, open loop
+    GRU (usual training)       h=1   0.012   h=4   0.174   h=8   2.249 +-  3.007   seeds at h=8 [0.29, 5.711, 0.745]
+    GRU + sched. sampling .25  h=1   0.011   h=4   0.021   h=8   0.035 +-  0.014   seeds at h=8 [0.028, 0.026, 0.05]
+    GRU + sched. sampling .50  h=1   0.015   h=4   0.057   h=8   0.143 +-  0.209   seeds at h=8 [0.025, 0.023, 0.116, 0.04, 0.51]
+    GRU, no deepest skip       h=1   0.014   h=4   0.375   h=8   2.352 +-  1.733   seeds at h=8 [0.843, 1.968, 4.244]
+    -> at h=8, gruss against gruc: disjoint: LOWER   (ratio of means = 0.02)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 0.06)
+    -> at h=8, grund against gruc: ranges overlap: no claim   (ratio of means = 1.05)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 4.10)
+  phantom balls, direct
+    GRU (usual training)       h=1   0.012   h=4   0.011   h=8   0.033 +-  0.022   seeds at h=8 [0.048, 0.007, 0.044]
+    GRU + sched. sampling .25  h=1   0.011   h=4   0.018   h=8   0.037 +-  0.039   seeds at h=8 [0.025, 0.006, 0.08]
+    GRU + sched. sampling .50  h=1   0.015   h=4   0.079   h=8   0.206 +-  0.273   seeds at h=8 [0.061, 0.007, 0.243, 0.051, 0.668]
+    GRU, no deepest skip       h=1   0.014   h=4   0.252   h=8   0.831 +-  0.614   seeds at h=8 [0.378, 0.585, 1.53]
+    -> at h=8, gruss against gruc: ranges overlap: no claim   (ratio of means = 1.12)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 6.25)
+    -> at h=8, grund against gruc: disjoint: HIGHER   (ratio of means = 25.22)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 5.57)
+  F in pixels, open loop
+    GRU (usual training)       h=1   0.577   h=4  19.417   h=8 218.746 +- 294.520   seeds at h=8 [41.823, 558.735, 55.681]
+    GRU + sched. sampling .25  h=1   0.556   h=4   3.036   h=8   8.295 +-  0.740   seeds at h=8 [7.523, 8.362, 8.999]
+    GRU + sched. sampling .50  h=1   0.610   h=4   4.838   h=8  14.434 +-  9.697   seeds at h=8 [7.204, 7.345, 21.113, 8.26, 28.249]
+    GRU, no deepest skip       h=1   0.638   h=4  21.329   h=8 212.047 +- 139.318   seeds at h=8 [150.628, 113.993, 371.521]
+    -> at h=8, gruss against gruc: disjoint: LOWER   (ratio of means = 0.04)
+    -> at h=8, gruss5 against gruc: disjoint: LOWER   (ratio of means = 0.07)
+    -> at h=8, grund against gruc: ranges overlap: no claim   (ratio of means = 0.97)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 1.74)
+  F in pixels, direct
+    GRU (usual training)       h=1   0.577   h=4   1.418   h=8   2.979 +-  0.475   seeds at h=8 [3.295, 2.432, 3.208]
+    GRU + sched. sampling .25  h=1   0.556   h=4   1.434   h=8   3.146 +-  0.938   seeds at h=8 [2.707, 2.509, 4.223]
+    GRU + sched. sampling .50  h=1   0.610   h=4   3.682   h=8   9.425 +-  9.768   seeds at h=8 [3.31, 2.855, 12.495, 3.155, 25.31]
+    GRU, no deepest skip       h=1   0.638   h=4   8.653   h=8  23.886 +- 11.678   seeds at h=8 [13.482, 21.66, 36.518]
+    -> at h=8, gruss against gruc: ranges overlap: no claim   (ratio of means = 1.06)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 3.16)
+    -> at h=8, grund against gruc: disjoint: HIGHER   (ratio of means = 8.02)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 3.00)
+
+== p = 0.5
+  phantom balls, open loop
+    GRU (usual training)       h=1   0.012   h=4   0.181   h=8   2.266 +-  3.050   seeds at h=8 [0.265, 5.777, 0.758]
+    GRU + sched. sampling .25  h=1   0.011   h=4   0.021   h=8   0.032 +-  0.014   seeds at h=8 [0.027, 0.022, 0.048]
+    GRU + sched. sampling .50  h=1   0.015   h=4   0.062   h=8   0.154 +-  0.222   seeds at h=8 [0.026, 0.022, 0.141, 0.039, 0.54]
+    GRU, no deepest skip       h=1   0.014   h=4   0.371   h=8   2.358 +-  1.744   seeds at h=8 [0.856, 1.947, 4.27]
+    -> at h=8, gruss against gruc: disjoint: LOWER   (ratio of means = 0.01)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 0.07)
+    -> at h=8, grund against gruc: ranges overlap: no claim   (ratio of means = 1.04)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 4.75)
+  phantom balls, direct
+    GRU (usual training)       h=1   0.012   h=4   0.011   h=8   0.032 +-  0.022   seeds at h=8 [0.047, 0.007, 0.042]
+    GRU + sched. sampling .25  h=1   0.011   h=4   0.017   h=8   0.036 +-  0.038   seeds at h=8 [0.024, 0.006, 0.078]
+    GRU + sched. sampling .50  h=1   0.015   h=4   0.079   h=8   0.207 +-  0.275   seeds at h=8 [0.064, 0.007, 0.243, 0.05, 0.672]
+    GRU, no deepest skip       h=1   0.014   h=4   0.248   h=8   0.823 +-  0.603   seeds at h=8 [0.377, 0.583, 1.508]
+    -> at h=8, gruss against gruc: ranges overlap: no claim   (ratio of means = 1.13)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 6.44)
+    -> at h=8, grund against gruc: disjoint: HIGHER   (ratio of means = 25.58)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 5.71)
+  F in pixels, open loop
+    GRU (usual training)       h=1   0.588   h=4  21.189   h=8 228.107 +- 300.564   seeds at h=8 [43.616, 574.932, 65.771]
+    GRU + sched. sampling .25  h=1   0.565   h=4   3.102   h=8   8.269 +-  0.814   seeds at h=8 [7.561, 8.086, 9.159]
+    GRU + sched. sampling .50  h=1   0.614   h=4   5.025   h=8  14.919 +- 10.273   seeds at h=8 [7.289, 7.42, 22.106, 8.294, 29.484]
+    GRU, no deepest skip       h=1   0.635   h=4  20.780   h=8 210.359 +- 139.370   seeds at h=8 [144.711, 115.937, 370.43]
+    -> at h=8, gruss against gruc: disjoint: LOWER   (ratio of means = 0.04)
+    -> at h=8, gruss5 against gruc: disjoint: LOWER   (ratio of means = 0.07)
+    -> at h=8, grund against gruc: ranges overlap: no claim   (ratio of means = 0.92)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 1.80)
+  F in pixels, direct
+    GRU (usual training)       h=1   0.588   h=4   1.431   h=8   2.952 +-  0.448   seeds at h=8 [3.241, 2.436, 3.178]
+    GRU + sched. sampling .25  h=1   0.565   h=4   1.459   h=8   3.171 +-  0.903   seeds at h=8 [2.783, 2.527, 4.203]
+    GRU + sched. sampling .50  h=1   0.614   h=4   3.687   h=8   9.364 +-  9.527   seeds at h=8 [3.494, 2.864, 12.391, 3.23, 24.841]
+    GRU, no deepest skip       h=1   0.635   h=4   8.459   h=8  23.480 +- 11.449   seeds at h=8 [13.285, 21.29, 35.866]
+    -> at h=8, gruss against gruc: ranges overlap: no claim   (ratio of means = 1.07)
+    -> at h=8, gruss5 against gruc: ranges overlap: no claim   (ratio of means = 3.17)
+    -> at h=8, grund against gruc: disjoint: HIGHER   (ratio of means = 7.96)
+    -> at h=8, gruss5 against gruss: ranges overlap: no claim   (ratio of means = 2.95)
+

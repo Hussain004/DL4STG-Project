@@ -1,0 +1,24 @@
+# build and cache files
+__pycache__/
+*.pyc
+node_modules/
+.hyperframes/
+.thumbnails/
+.DS_Store
+
+# checkpoints stay on the training PC
+ckpt*/
+*.pt
+*.part
+
+# not public: course reports and talk material
+reports/
+presentation/final/
+presentation/video/
+presentation/video_drive/
+presentation/out/
+
+# not public: old experiments, not used in the results
+legacy/
+figs3/
+results3/superseded/

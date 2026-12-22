@@ -1,0 +1,42 @@
+Yield planner, TAU = 0.25: yield iff the strongest far-side forecast mass over h = 1..8 is >= TAU balls. Rates in % of events, mean +- sd over seeds.
+
+== p = 0, no cue  (events per seed 495, A at h=8: 0.0)
+  oracle (mu*)  collisions   0.0   unnecessary stops   0.0      <- forced by ambiguity
+  model               collisions     unnec. stops   only the model   (extra collisions, extra stops)    F at h=8
+  GRU               0.0 ±   0.0      0.0 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)              2.64
+  TF-full           0.0 ±   0.0      0.0 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)              4.52
+  SSM               0.0 ±   0.0      0.0 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)              1.82
+  TF-16             0.1 ±   0.1      0.0 ±   0.0      0.1 ±   0.1     (  0.1,   0.0)             29.89
+  TF-8              0.0 ±   0.0      0.0 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)             51.75
+  Slot              0.0 ±   0.0      0.0 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)              4.47
+
+== p = 0.25, no cue  (events per seed 482, A at h=8: 13.9)
+  oracle (mu*)  collisions   1.2   unnecessary stops  25.5      <- forced by ambiguity
+  model               collisions     unnec. stops   only the model   (extra collisions, extra stops)    F at h=8
+  GRU               0.1 ±   0.1     25.5 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)              2.89
+  TF-full           0.2 ±   0.2     25.5 ±   0.0      0.2 ±   0.2     (  0.2,   0.0)              4.07
+  SSM               0.0 ±   0.0     25.5 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)              2.28
+  TF-16             0.1 ±   0.1     25.4 ±   0.1      0.1 ±   0.1     (  0.1,   0.0)             16.03
+  TF-8              0.0 ±   0.0     25.5 ±   0.0      0.0 ±   0.0     (  0.0,   0.0)             23.73
+  Slot              0.1 ±   0.1     25.5 ±   0.0      0.1 ±   0.1     (  0.1,   0.0)              3.79
+
+== p = 0.5, no cue  (events per seed 495, A at h=8: 18.4)
+  oracle (mu*)  collisions   1.4   unnecessary stops  47.9      <- forced by ambiguity
+  model               collisions     unnec. stops   only the model   (extra collisions, extra stops)    F at h=8
+  GRU               0.1 ±   0.1     49.8 ±   0.3      1.9 ±   0.3     (  0.0,   1.9)              2.77
+  TF-full           0.3 ±   0.3     49.9 ±   0.3      2.1 ±   0.2     (  0.0,   2.1)              4.79
+  SSM               0.1 ±   0.1     49.9 ±   0.2      2.0 ±   0.2     (  0.0,   2.0)              2.63
+  TF-16             0.2 ±   0.3     49.9 ±   0.2      2.1 ±   0.2     (  0.0,   2.1)             13.02
+  TF-8              0.0 ±   0.0     49.9 ±   0.0      2.0 ±   0.0     (  0.0,   2.0)             19.25
+  Slot              0.3 ±   0.4     49.8 ±   0.5      2.0 ±   0.3     (  0.0,   2.0)              4.11
+
+== p = 0.5, cue shown  (events per seed 4937, A at h=8: 0.0)
+  oracle (mu*)  collisions   0.0   unnecessary stops   0.0      <- forced by ambiguity
+  model               collisions     unnec. stops   only the model   (extra collisions, extra stops)    F at h=8
+  GRU               0.0 ±   0.0      0.0 ±   0.1      0.0 ±   0.1     (  0.0,   0.0)              2.97
+  TF-full           0.1 ±   0.1      0.0 ±   0.0      0.1 ±   0.1     (  0.1,   0.0)              7.13
+  SSM               0.0 ±   0.1      0.0 ±   0.0      0.1 ±   0.1     (  0.0,   0.0)              3.20
+  TF-16             0.1 ±   0.2     36.7 ±   0.2     36.8 ±   0.4     (  0.1,  36.7)             28.10
+  TF-8              0.1 ±   0.1     47.7 ±   0.3     47.8 ±   0.4     (  0.1,  47.7)             36.82
+  Slot              0.7 ±   0.7     50.0 ±   0.7     50.7 ±   0.1     (  0.7,  50.0)             21.91
+

@@ -1,0 +1,144 @@
+gruc_s1 core params 1589376 total 5782104
+gruc_s1 step 0 loss 0.16396 t 2s
+gruc_s1 step 200 loss 0.04057 t 41s
+gruc_s1 step 400 loss 0.02297 t 80s
+gruc_s1 step 600 loss 0.02116 t 123s
+gruc_s1 step 800 loss 0.01697 t 161s
+gruc_s1 step 1000 loss 0.01533 t 210s
+gruc_s1 step 1200 loss 0.01447 t 260s
+gruc_s1 step 1400 loss 0.01398 t 310s
+gruc_s1 step 1600 loss 0.01373 t 348s
+gruc_s1 step 1800 loss 0.01341 t 386s
+gruc_s1 step 2000 loss 0.01360 t 424s
+gruc_s1 step 2200 loss 0.01332 t 462s
+gruc_s1 step 2400 loss 0.01317 t 500s
+gruc_s1 step 2600 loss 0.01314 t 538s
+gruc_s1 step 2800 loss 0.01306 t 576s
+gruc_s1 step 3000 loss 0.01307 t 614s
+gruc_s1 step 3200 loss 0.01300 t 652s
+gruc_s1 step 3400 loss 0.01289 t 690s
+gruc_s1 step 3600 loss 0.01257 t 728s
+gruc_s1 step 3800 loss 0.01259 t 766s
+gruc_s1 step 4000 loss 0.01274 t 804s
+gruc_s1 step 4200 loss 0.01251 t 842s
+gruc_s1 step 4400 loss 0.01256 t 880s
+gruc_s1 step 4600 loss 0.01266 t 918s
+gruc_s1 step 4800 loss 0.01249 t 956s
+gruc_s1 step 5000 loss 0.01247 t 994s
+gruc_s1 step 5200 loss 0.01221 t 1032s
+gruc_s1 step 5400 loss 0.01240 t 1070s
+gruc_s1 step 5600 loss 0.01233 t 1108s
+gruc_s1 step 5800 loss 0.01235 t 1146s
+gruc_s1 step 6000 loss 0.01223 t 1184s
+gruc_s1 step 6200 loss 0.01236 t 1222s
+gruc_s1 step 6400 loss 0.01226 t 1260s
+gruc_s1 step 6600 loss 0.01223 t 1298s
+gruc_s1 step 6800 loss 0.01212 t 1336s
+gruc_s1 step 7000 loss 0.01127 t 1374s
+gruc_s1 step 7200 loss 0.00929 t 1412s
+gruc_s1 step 7400 loss 0.00815 t 1450s
+gruc_s1 step 7600 loss 0.00731 t 1488s
+gruc_s1 step 7800 loss 0.00673 t 1526s
+gruc_s1 step 8000 loss 0.00628 t 1564s
+gruc_s1 step 8200 loss 0.00591 t 1602s
+gruc_s1 step 8400 loss 0.00581 t 1640s
+gruc_s1 step 8600 loss 0.00542 t 1678s
+gruc_s1 step 8800 loss 0.00534 t 1716s
+gruc_s1 step 9000 loss 0.00507 t 1754s
+gruc_s1 step 9200 loss 0.00496 t 1792s
+gruc_s1 step 9400 loss 0.00489 t 1830s
+gruc_s1 step 9600 loss 0.00474 t 1868s
+gruc_s1 step 9800 loss 0.00451 t 1906s
+gruc_s1 step 10000 loss 0.00454 t 1944s
+gruc_s1 step 10200 loss 0.00442 t 1982s
+gruc_s1 step 10400 loss 0.00417 t 2020s
+gruc_s1 step 10600 loss 0.00424 t 2073s
+gruc_s1 step 10800 loss 0.00410 t 2114s
+gruc_s1 step 11000 loss 0.00400 t 2152s
+gruc_s1 step 11200 loss 0.00393 t 2190s
+gruc_s1 step 11400 loss 0.00381 t 2228s
+gruc_s1 step 11600 loss 0.00368 t 2266s
+gruc_s1 step 11800 loss 0.00375 t 2304s
+gruc_s1 step 12000 loss 0.00363 t 2341s
+gruc_s1 step 12200 loss 0.00356 t 2377s
+gruc_s1 step 12400 loss 0.00345 t 2413s
+gruc_s1 step 12600 loss 0.00347 t 2449s
+gruc_s1 step 12800 loss 0.00335 t 2485s
+gruc_s1 step 13000 loss 0.00320 t 2521s
+gruc_s1 step 13200 loss 0.00327 t 2557s
+gruc_s1 step 13400 loss 0.00319 t 2593s
+gruc_s1 step 13600 loss 0.00321 t 2630s
+gruc_s1 step 13800 loss 0.00311 t 2666s
+gruc_s1 step 14000 loss 0.00309 t 2702s
+gruc_s1 step 14200 loss 0.00308 t 2738s
+gruc_s1 step 14400 loss 0.00293 t 2774s
+gruc_s1 step 14600 loss 0.00293 t 2810s
+gruc_s1 step 14800 loss 0.00296 t 2846s
+gruc_s1 step 15000 loss 0.00282 t 2882s
+gruc_s1 step 15200 loss 0.00282 t 2918s
+gruc_s1 step 15400 loss 0.00283 t 2954s
+gruc_s1 step 15600 loss 0.00283 t 2990s
+gruc_s1 step 15800 loss 0.00276 t 3026s
+gruc_s1 step 16000 loss 0.00273 t 3062s
+gruc_s1 step 16200 loss 0.00267 t 3098s
+gruc_s1 step 16400 loss 0.00259 t 3134s
+gruc_s1 step 16600 loss 0.00265 t 3171s
+gruc_s1 step 16800 loss 0.00258 t 3207s
+gruc_s1 step 17000 loss 0.00257 t 3243s
+gruc_s1 step 17200 loss 0.00247 t 3279s
+gruc_s1 step 17400 loss 0.00241 t 3315s
+gruc_s1 step 17600 loss 0.00247 t 3351s
+gruc_s1 step 17800 loss 0.00244 t 3387s
+gruc_s1 step 18000 loss 0.00241 t 3423s
+gruc_s1 step 18200 loss 0.00239 t 3459s
+gruc_s1 step 18400 loss 0.00235 t 3495s
+gruc_s1 step 18600 loss 0.00234 t 3531s
+gruc_s1 step 18800 loss 0.00231 t 3567s
+gruc_s1 step 19000 loss 0.00224 t 3603s
+gruc_s1 step 19200 loss 0.00224 t 3639s
+gruc_s1 step 19400 loss 0.00228 t 3675s
+gruc_s1 step 19600 loss 0.00225 t 3711s
+gruc_s1 step 19800 loss 0.00228 t 3747s
+gruc_s1 step 20000 loss 0.00220 t 3783s
+gruc_s1 step 20200 loss 0.00222 t 3819s
+gruc_s1 step 20400 loss 0.00219 t 3855s
+Traceback (most recent call last):
+  File "~/DL4TSG/project/hw2/train3.py", line 22, in <module>
+    w, Rh, vh = post_hyp(d); wk = weightsK(d, w, vh, tt, alive_nc(d, Rh) if CF else None); del Rh, vh, w
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/DL4TSG/project/hw2/hw3.py", line 73, in weightsK
+    out[:, m, h - 1] = 1 + 20 * fg + 40 * fg * hid[:, ti, None, None]
+    ~~~^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: the launch timed out and was terminated
+Search for `cudaErrorLaunchTimeout' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+resumed gruc_s1 at step 20000
+gruc_s1 core params 1589376 total 5782104
+gruc_s1 step 20000 loss 0.00220 t 2s
+gruc_s1 step 20200 loss 0.00222 t 39s
+gruc_s1 step 20400 loss 0.00219 t 75s
+gruc_s1 step 20600 loss 0.00221 t 111s
+gruc_s1 step 20800 loss 0.00219 t 147s
+gruc_s1 step 21000 loss 0.00220 t 183s
+gruc_s1 step 21200 loss 0.00221 t 219s
+gruc_s1 step 21400 loss 0.00214 t 255s
+gruc_s1 step 21600 loss 0.00216 t 293s
+gruc_s1 step 21800 loss 0.00214 t 331s
+gruc_s1 step 22000 loss 0.00212 t 369s
+gruc_s1 step 22200 loss 0.00205 t 407s
+gruc_s1 step 22400 loss 0.00214 t 445s
+gruc_s1 step 22600 loss 0.00202 t 483s
+gruc_s1 step 22800 loss 0.00209 t 520s
+gruc_s1 step 23000 loss 0.00216 t 558s
+gruc_s1 step 23200 loss 0.00211 t 596s
+gruc_s1 step 23400 loss 0.00207 t 634s
+gruc_s1 step 23600 loss 0.00208 t 672s
+gruc_s1 step 23800 loss 0.00207 t 710s
+gruc_s1 step 23999 loss 0.00209 t 748s
+saved gruc_s1
