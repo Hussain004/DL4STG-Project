@@ -17,7 +17,7 @@ A better model can fix the second, never the first. We build simple worlds where
 - A transformer that only sees the last few frames loses a ball hidden longer than that.
 - In the CARLA driving simulator, no model with memory hit the pedestrian. Weak memory showed up as extra stops.
 
-[Watch the CARLA driving test](https://youtu.be/CBg9iwngv94) (49 seconds).
+[Watch the CARLA driving test](https://youtu.be/CBg9iwngv94) (49 seconds)
 
 ## What is here
 
